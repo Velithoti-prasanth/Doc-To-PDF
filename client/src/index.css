@@ -1,0 +1,140 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------ */
+/* Base                                                                */
+/* ------------------------------------------------------------------ */
+:root {
+  color-scheme: light dark;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply font-sans antialiased text-slate-800 dark:text-slate-100;
+  background-color: #f7f8fc;
+  background-image:
+    radial-gradient(at 10% 0%, rgba(100, 134, 255, 0.18), transparent 50%),
+    radial-gradient(at 90% 10%, rgba(168, 85, 247, 0.15), transparent 50%),
+    radial-gradient(at 50% 100%, rgba(59, 93, 255, 0.12), transparent 55%);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.dark body {
+  background-color: #060814;
+  background-image:
+    radial-gradient(at 10% 0%, rgba(59, 93, 255, 0.2), transparent 55%),
+    radial-gradient(at 90% 10%, rgba(168, 85, 247, 0.18), transparent 55%),
+    radial-gradient(at 50% 100%, rgba(59, 93, 255, 0.15), transparent 55%);
+}
+
+/* prevent horizontal scrolling on mobile from decorative blobs */
+main,
+section {
+  overflow-x: clip;
+}
+
+/* ------------------------------------------------------------------ */
+/* Reusable utility classes                                            */
+/* ------------------------------------------------------------------ */
+@layer components {
+  .container-page {
+    @apply container max-w-7xl;
+  }
+
+  .glass {
+    @apply relative bg-white/60 dark:bg-white/5 backdrop-blur-xl border border-white/40 dark:border-white/10 shadow-glass;
+  }
+
+  .glass-card {
+    @apply glass rounded-2xl;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 font-semibold text-white shadow-soft
+           bg-gradient-to-r from-brand-500 to-violet-500 hover:from-brand-600 hover:to-violet-600
+           active:scale-[0.98] transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 font-semibold
+           bg-white/70 dark:bg-white/10 text-slate-800 dark:text-slate-100
+           border border-slate-200/70 dark:border-white/15 hover:bg-white dark:hover:bg-white/15
+           active:scale-[0.98] transition-all duration-200;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-3 py-2 font-medium
+           hover:bg-slate-100 dark:hover:bg-white/10 transition-colors duration-200;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium
+           bg-white/70 dark:bg-white/10 border border-slate-200/70 dark:border-white/10;
+  }
+
+  .section-title {
+    @apply text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 dark:text-white;
+  }
+
+  .section-subtitle {
+    @apply mt-3 text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Scrollbar                                                           */
+/* ------------------------------------------------------------------ */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.35);
+  border-radius: 999px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ------------------------------------------------------------------ */
+/* Focus styles                                                        */
+/* ------------------------------------------------------------------ */
+:focus-visible {
+  outline: 2px solid #3b5dff;
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+/* Hide spinners on number inputs */
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Loading skeleton shimmer */
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    rgba(148, 163, 184, 0.15) 0%,
+    rgba(148, 163, 184, 0.3) 50%,
+    rgba(148, 163, 184, 0.15) 100%
+  );
+  background-size: 800px 100%;
+  animation: shimmer 1.4s infinite linear;
+  border-radius: 8px;
+}
