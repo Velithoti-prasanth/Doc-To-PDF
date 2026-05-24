@@ -132,6 +132,36 @@ A class-based dark-mode toggle (Tailwind's `darkMode: 'class'`) persists
 the preference in `localStorage` and falls back to the system preference.
 Trigger it via the sun/moon button in the navbar.
 
+## Deploying to GitHub Pages
+
+This repo ships with a GitHub Actions workflow at
+`.github/workflows/deploy.yml` that builds the Vite app and publishes the
+`client/dist/` output to GitHub Pages automatically on every push to
+`main`.
+
+**One-time setup:**
+
+1. Push this repo to GitHub (if not already).
+2. In your repo, go to **Settings → Pages**.
+3. Under **Build and deployment → Source**, choose **GitHub Actions**.
+   (Do *not* choose "Deploy from a branch" — that will serve the README
+   instead of the built app.)
+4. Push any commit (or open the **Actions** tab and click **Run workflow**
+   on "Deploy to GitHub Pages").
+5. Wait ~2 minutes. When the workflow finishes, your site is live at:
+   `https://velithoti-prasanth.github.io/Doc-To-PDF/`
+
+**Why this is needed:** Vite source code is not a static website on its
+own. It must be built (`vite build`) into a `dist/` folder of plain
+HTML/CSS/JS files. GitHub Pages can only serve static files, so if you
+point it at the repo root it will see no `index.html` at that level and
+fall back to rendering the README. The workflow takes care of building
+and uploading the `dist/` folder for you.
+
+**If you rename the repo:** update `--base=/NEW-REPO-NAME/` in
+`.github/workflows/deploy.yml` (and the fallback default in
+`client/vite.config.js`), then push.
+
 ## Notes
 
 - The previous version of this project shipped an Express backend in a
